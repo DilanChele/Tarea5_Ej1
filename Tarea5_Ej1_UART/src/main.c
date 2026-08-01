@@ -6,7 +6,7 @@
 #include "driver/uart.h"
 #include "driver/gpio.h"
 
-// Configuración exacta para la tarea
+
 #define UART_PORT      UART_NUM_2
 #define UART_TX_PIN    17
 #define UART_RX_PIN    16
@@ -45,7 +45,7 @@ void uart_rx_task(void *arg) {
     char respuesta[150];
 
     while (1) {
-        // Leemos 1 letra a la vez
+        
         int len = uart_read_bytes(UART_PORT, &rx_byte, 1, pdMS_TO_TICKS(20));
 
         if (len > 0) {
